@@ -1,0 +1,12 @@
+# Java/Maven/Spring Boot
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+.mvn/target/
+**/src/main/webapp/WEB-INF/lib/
+**/src/main/webapp/WEB-INF/classes/
+.idea/
+*.iml
+*.ipr
+*.iws
+/out/
