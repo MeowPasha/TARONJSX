@@ -1,5 +1,12 @@
 # Getting Started
 
+## Run backend
+
+`mvn clean install`
+
+`mvn spring-boot:run`
+
+
 ### Reference Documentation
 For further reference, please consider the following sections:
 
