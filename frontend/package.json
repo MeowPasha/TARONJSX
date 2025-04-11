@@ -10,10 +10,6 @@
     "type": "git",
     "url": "git@gitlab.rz.htw-berlin.de:s0567170/taronjsx.git"
   },
-  "keywords": [
-    "tarom",
-    "taronjsx"
-  ],
   "author": "leon, tarik",
   "license": "ISC"
 }
