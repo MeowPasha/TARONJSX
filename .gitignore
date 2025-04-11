@@ -1,0 +1,17 @@
+# IDE files
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# Logs
+logs/
+*.log
+
+# Build outputs
+target/
+build/
+dist/
+node_modules/
