@@ -1,6 +1,6 @@
 # TARONJSX
 
-## Project 2025 FrontEnd
+## B112 Front-End Development SoSe2025
 
 ### Member
 -  Leon Paul Volbracht, 567170
