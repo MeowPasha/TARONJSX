@@ -10,7 +10,7 @@ const App: React.FC = () => {
       <Header title="TARONJSX" />
 
       <main className="app-content">
-        <p>Welcome! Use the menu to choose the most suitable rooftop in Berlin</p>
+        <p>Welcome to TARONJSX! Use the menu to explore rooftops in Berlin suitable for solar panel installation.</p>
       </main>
       
       <Footer />
