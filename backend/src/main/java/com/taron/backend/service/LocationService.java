@@ -1,8 +1,11 @@
 package com.taron.backend.service;
 
+import org.springframework.stereotype.Service;
+
 import com.taron.backend.model.Location;
 import com.taron.backend.repository.LocationRepository;
 
+@Service
 public class LocationService {
 
     private LocationRepository locationRepository;
