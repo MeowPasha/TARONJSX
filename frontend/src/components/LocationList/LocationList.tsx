@@ -1,4 +1,4 @@
-import React from "react";
+import { LikeCounter } from "../LikeCounter/LikeCounter";
 
 const locations = [
     {
@@ -31,6 +31,7 @@ const locations = [
               <h3>{loc.name}</h3>
               <p><strong>Address:</strong> {loc.street}, {loc.zip} {loc.city}</p>
               <p><strong>Category:</strong> {loc.category}</p>
+              <LikeCounter/>
               {loc.imageUrl ? (
                 <img src={loc.imageUrl} alt={loc.name} style={{ width: '100px' }} />
               ) : (
