@@ -9,6 +9,8 @@ public class ExcaptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<String> handleGeneralException(Exception ex) {
-        return new ResponseEntity<>(HttpStatus.BAD_REQUEST.toString(), HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(
+                HttpStatus.BAD_REQUEST.toString() + System.lineSeparator() + ex.getMessage(),
+                HttpStatus.BAD_REQUEST);
     }
 }

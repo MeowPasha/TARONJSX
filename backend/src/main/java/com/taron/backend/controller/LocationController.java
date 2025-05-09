@@ -24,6 +24,7 @@ public class LocationController {
 
     public LocationController(LocationRepository locationRepository, LocationService locatioService) {
         this.locationRepository = locationRepository;
+        this.locationService = locatioService;
     }
 
     @GetMapping("/api/location/all")
