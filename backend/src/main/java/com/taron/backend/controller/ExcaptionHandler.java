@@ -8,9 +8,8 @@ import org.springframework.web.bind.annotation.*;
 public class ExcaptionHandler {
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<String> handleGeneralException(Exception ex) {
-        return new ResponseEntity<>(
-                HttpStatus.BAD_REQUEST.toString() + System.lineSeparator() + ex.getMessage(),
-                HttpStatus.BAD_REQUEST);
+    public ResponseEntity<ApiError> handleGeneralException(Exception ex) {
+        ApiError apiError = new ApiError(HttpStatus.BAD_REQUEST, ex.getMessage());
+        return new ResponseEntity<>(apiError, HttpStatus.BAD_REQUEST);
     }
 }
