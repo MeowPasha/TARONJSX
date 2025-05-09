@@ -39,18 +39,18 @@ public class LocationController {
     }
 
     @PostMapping("/api/location")
-    public Optional<Location> postLocationById(@RequestBody Location location) throws Exception {
+    public void postLocationById(@RequestBody Location location) throws Exception {
         this.locationService.save(location);
-        return Optional.of(location);
     }
 
     @PatchMapping("/api/location")
-    public Optional<Location> patchLocationById(@RequestParam String id) {
-        return Optional.empty();
+    public Optional<Location> patchLocationById(@RequestParam String id) throws Exception {
+        throw new Exception("Not Implemented");
     }
 
     @DeleteMapping("/api/location")
     public Optional<Location> deleteLocationById(@RequestParam String id) {
+        this.locationRepository.deleteById(id);
         return Optional.empty();
     }
 }
