@@ -1,7 +1,6 @@
 import { Header } from './components/Header/Header.tsx';
 import { Footer } from './components/Footer/Footer.tsx';
-import { Location } from './components/Location/Location.tsx';
-import {LocationList} from './components/LocationList/LocationList.tsx'
+import { LocationList } from './components/LocationList/LocationList.tsx'
 import './App.css';
 
 export function App() {
@@ -12,7 +11,7 @@ export function App() {
 
       <main className="app-content">
         <p>Welcome to TARONJSX! Use the menu to explore rooftops in Berlin suitable for solar panel installation.</p>
-        <LocationList />
+        <LocationList></LocationList>
       </main>
 
       <Footer />
