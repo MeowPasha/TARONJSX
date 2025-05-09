@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.taron.backend.model.Location;
 import com.taron.backend.repository.LocationRepository;
+import com.taron.backend.service.LocationService;
 
 import java.util.List;
 import java.util.Optional;
@@ -19,8 +20,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class LocationController {
 
     private LocationRepository locationRepository;
+    private LocationService locationService;
 
-    public LocationController(LocationRepository locationRepository) {
+    public LocationController(LocationRepository locationRepository, LocationService locatioService) {
         this.locationRepository = locationRepository;
     }
 
@@ -36,9 +38,9 @@ public class LocationController {
     }
 
     @PostMapping("/api/location")
-    public Optional<Location> postLocationById(@RequestParam String id, @RequestBody Location location) {
-
-        return Optional.empty();
+    public Optional<Location> postLocationById(@RequestBody Location location) throws Exception {
+        this.locationService.save(location);
+        return Optional.of(location);
     }
 
     @PatchMapping("/api/location")
