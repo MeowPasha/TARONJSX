@@ -6,7 +6,7 @@
 
 `mvn spring-boot:run`
 
-open [localhost](http://127.0.0.1:8080/)
+open [localhost](http://127.0.0.1:6060/)
 
 
 ### Reference Documentation
