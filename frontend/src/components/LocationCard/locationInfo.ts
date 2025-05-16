@@ -5,5 +5,6 @@ export interface LocationInfo {
     zip: string,
     city: string,
     description: string,
-    imageUrl?: string
+    imageUrl?: string,
+    imageAlt?: string
 }

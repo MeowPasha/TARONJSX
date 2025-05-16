@@ -7,8 +7,10 @@ public record Location(
         String zip,
         String city,
         String description,
-        String imageUrl) {
+        String imageUrl,
+        String imageAlt) {
     public static Location getExample() {
-        return new Location("123456789", "Hufburg", "HolzStr.", "67801", "Hufburg", "old castle in germany", null);
+        return new Location("123456789", "Hufburg", "HolzStr.", "67801", "Hufburg", "old castle in germany", null,
+                "image");
     }
 }
