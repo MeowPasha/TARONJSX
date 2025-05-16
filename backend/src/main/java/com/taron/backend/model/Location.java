@@ -9,6 +9,7 @@ public record Location(
         String description,
         String imageUrl,
         String imageAlt) {
+
     public static Location getExample() {
         return new Location("d4b98b08-5d4a-4e34-97e1-cf91eb55c8f1", "Hufburg", "HolzStr.", "67801", "Hufburg",
                 "old castle in germany", null, "image");
@@ -30,5 +31,11 @@ public record Location(
         return new Location("e8245e50-3d07-40c7-a84c-b749eab3b368", "Messe Berlin", "Messedamm", "14055", "Berlin",
                 "The roofs of the halls offer a large area for solar modules",
                 "http://127.0.0.1:6060/images/messeBerlin.jpg", "Pictures of the roofs of the halls");
+    }
+
+    public static Location getExampleWithNoImage() {
+        return new Location("e8245e50-3d07-40c7-a84c-b749eab3b368", "Deutsche Post Briefzentrum", "Eresburgstraße 21",
+                "12103", "Berlin", "The roofs of the hall offer a large area for solar modules",
+                null, "Pictures of the roofs of the side");
     }
 }

@@ -24,8 +24,10 @@ public class ExampleInserter {
         locationRepository.deleteById(Location.getExampleArene().id());
         locationRepository.deleteById(Location.getExampleMesse().id());
         locationRepository.deleteById(Location.getExampleTempelhof().id());
+        locationRepository.deleteById(Location.getExampleWithNoImage().id());
         locationRepository.save(Location.getExampleArene());
         locationRepository.save(Location.getExampleMesse());
         locationRepository.save(Location.getExampleTempelhof());
+        locationRepository.save(Location.getExampleWithNoImage());
     }
 }
