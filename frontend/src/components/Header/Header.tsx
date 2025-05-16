@@ -1,10 +1,10 @@
 import logo from '../../assets/logo.svg';
-import './Header.css';
+import styles from './Header.module.css'
 
 export function Header(props: { title: string }) {
     return (
-        <header className="app-header">
-            <img src={logo} alt="App Logo" className="app-logo" />
+        <header className={styles.appHeader}>
+            <img className={styles.appLogo} src={logo} alt='App Logo' />
             <h1>{props.title}</h1>
         </header>
     )

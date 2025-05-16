@@ -1,0 +1,13 @@
+.list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+    width: 100%;
+}
+
+.list>* {
+    flex: 1 1 300px;
+    min-width: 25rem;
+    max-width: 50rem;
+}
