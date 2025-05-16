@@ -12,7 +12,7 @@ type ImageProps = {
 
 export function Image({ url, alt }: ImageProps) {
     const src = url ? url : alternativeImageUrl;
-    const altText = url ? alt : alternativeImageAlt;
+    const altText = alt ? alt : alternativeImageAlt;
 
     return <img src={src} alt={altText} width={imageWidth} height={imageHeight} />;
 }

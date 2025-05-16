@@ -9,7 +9,7 @@ export function LocationCard({ location }: { location: LocationInfo }) {
             <h2>{location.name}</h2>
             <p>{location.street}, {location.zip} {location.city}</p>
             <p>{location.description}</p>
-            <Image url={location.imageUrl} alt={location.imageUrl} />
+            <Image url={location.imageUrl} alt={location.imageAlt} />
         </div>
     );
 }
