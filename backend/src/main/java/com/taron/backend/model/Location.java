@@ -34,7 +34,7 @@ public record Location(
     }
 
     public static Location getExampleWithNoImage() {
-        return new Location("e8245e50-3d07-40c7-a84c-b749eab3b368", "Deutsche Post Briefzentrum", "Eresburgstraße 21",
+        return new Location("db95ec0a-9e7b-4afe-bc79-446f42b89c6b", "Deutsche Post Briefzentrum", "Eresburgstraße 21",
                 "12103", "Berlin", "The roofs of the hall offer a large area for solar modules",
                 null, "Pictures of the roofs of the side");
     }
