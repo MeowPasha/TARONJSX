@@ -1,13 +1,13 @@
 
-import './Footer.css';
+import styles from './Footer.module.css'
 
 export function Footer() {
     return (
-        <footer className="app-footer">
+        <footer className={styles.appFooter}>
             <nav>
-                <a href="/about">About us</a>
+                <a href='/about'>About us</a>
                 <span> | </span>
-                <a href="/legal">Legal Notice</a>
+                <a href='/legal'>Legal Notice</a>
             </nav>
         </footer>
     )
