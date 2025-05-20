@@ -1,4 +1,4 @@
-# TARONJSX
+# TARONJSX-FRONTEND
 
 ## B112 Front-End Development SoSe2025
 
