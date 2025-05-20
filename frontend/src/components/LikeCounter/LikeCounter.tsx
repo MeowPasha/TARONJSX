@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 export function LikeCounter() {
   const [likes, setLikes] = useState(0);

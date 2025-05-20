@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-=======
 import type { LocationInfo } from '../LocationCard/locationInfo';
 
 const host = import.meta.env.VITE_API_URL
@@ -19,4 +17,3 @@ export default async function fetchLocationInfos(): Promise<LocationInfo[]> {
     }
     return [];
 }
->>>>>>> 0a42b3346ea7fade21d8a47389736850c26f6f77
