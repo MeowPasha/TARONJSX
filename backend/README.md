@@ -21,3 +21,4 @@
 - `docker stop <containerId or containerName>` stop running container
 - `docker rm <containerId or containerName>` remove container
 - `docker image remove <imageName` remove image
+- `docker system prune -a` delete everthing in docker images container and cache use with care
