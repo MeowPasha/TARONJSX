@@ -12,3 +12,4 @@ TARONJSX is an web application that helps users identify suitable locations in B
 ## How to
 1. `cd ./backend` read README(backend) start backend server.
 2. `cd ./frontend` read README(frontend) start frontend server.
+
