@@ -10,11 +10,7 @@ export function LocationList() {
     const [locationInfos, setLocations] = useState<LocationInfo[]>([]);
 
     useEffect(() => {
-        async function fetch() {
-            const fetcht = await fetchLocationInfos();
-            setLocations(fetcht);
-        }
-        fetch();
+        fetchLocationInfos().then((infos) => { setLocations(infos) })
     }, []);
 
     return (
