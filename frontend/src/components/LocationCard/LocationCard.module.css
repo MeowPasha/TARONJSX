@@ -22,28 +22,3 @@
 .likeArea {
     display: flex;
 }
-
-.likeCounter {
-    margin: 1em;
-    height: 2em;
-}
-
-.likeButton {
-    margin: 1em;
-    width: 4em;
-    height: 2em;
-    border-radius: 0.25em;
-}
-
-.likeButton:hover {
-    background-color: #e0e0e0;
-}
-
-.likeButton:active {
-    transform: scale(0.95);
-}
-
-.likeButton.active {
-    background-color: #ff3e55;
-    color: white;
-}
