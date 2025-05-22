@@ -1,12 +1,12 @@
-.like-container {
+.likeContainer {
   display: flex;
   align-items: center;
   gap: 1rem;
   margin: 1rem 0;
 }
 
-.like-button,
-.dislike-button {
+.likeButton,
+.dislikeButton {
   padding: 0.6rem 1.2rem;
   font-size: 1rem;
   border: none;
@@ -15,23 +15,23 @@
   transition: transform 0.2s ease, box-shadow 0.3s ease;
 }
 
-.like-button {
+.likeButton {
   background: linear-gradient(45deg, #00bcd4, #2196f3);
   color: white;
 }
 
-.dislike-button {
+.dislikeButton {
   background: linear-gradient(45deg, #ff4081, #e91e63);
   color: white;
 }
 
-.like-button:hover,
-.dislike-button:hover {
+.likeButton:hover,
+.dislikeButton:hover {
   transform: scale(1.05);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.like-count {
+.likeCount {
   font-weight: bold;
   font-size: 1.2rem;
 }
