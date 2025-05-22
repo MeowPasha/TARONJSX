@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from 'react';
 import styles from './LikeCounter.module.css';
 
 export function LikeCounter() {
