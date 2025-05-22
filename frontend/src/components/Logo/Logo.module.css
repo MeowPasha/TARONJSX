@@ -1,0 +1,14 @@
+.appLogo {
+    height: 5em;
+    margin-right: 1rem;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    background: var(--logoColor);
+    border: 100px;
+    margin: 1rem;
+    border-radius: 1rem;
+}
+
+.appLogo:hover {
+    transform: scale(1.1) rotate(-5deg);
+    opacity: 0.9;
+}

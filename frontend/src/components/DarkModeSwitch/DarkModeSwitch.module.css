@@ -1,0 +1,13 @@
+.themeToggle {
+    background: transparent;
+    height: 3rem;
+    width: 3rem;
+    border-radius: 20%;
+    border-color: transparent;
+    cursor: pointer;
+    font-size: 2rem;
+}
+
+.themeToggle:hover {
+    transform: scale(1.1);
+}
