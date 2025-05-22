@@ -1,11 +1,27 @@
 import logo from '../../assets/logo.svg';
-import styles from './Header.module.css'
+import styles from './Header.module.css';
 
-export function Header(props: { title: string }) {
-    return (
-        <header className={styles.appHeader}>
-            <img className={styles.appLogo} src={logo} alt='App Logo' />
-            <h1>{props.title}</h1>
-        </header>
-    )
+type HeaderProps = {
+  title: string;
+  toggleTheme: () => void;
+  isDarkMode: boolean;
+};
+
+export function Header({ title, toggleTheme, isDarkMode }: HeaderProps) {
+  return (
+    <header className={styles.appHeader}>
+      <div className={styles.logoTitle}>
+        <img className={styles.appLogo} src={logo} alt="App Logo" />
+        <h1 className={styles.appTitle}>{title}</h1>
+      </div>
+      
+      <button 
+        className={styles.themeToggle} 
+        onClick={toggleTheme} 
+        aria-label="Toggle theme"
+      >
+        {isDarkMode ? '☀️' : '🌙'}
+      </button>
+    </header>
+  );
 };

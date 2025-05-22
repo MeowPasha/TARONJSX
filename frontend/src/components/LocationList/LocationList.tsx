@@ -4,8 +4,11 @@ import { useEffect, useState } from 'react';
 import type { LocationInfo } from '../LocationCard/locationInfo.ts';
 import fetchLocationInfos from './LocationList.ts';
 
+type LocationListProps = {
+  isDarkMode: boolean;
+};
 
-export function LocationList() {
+export function LocationList({ isDarkMode }: LocationListProps) {
 
     const [locationInfos, setLocations] = useState<LocationInfo[]>([]);
 
@@ -15,7 +18,9 @@ export function LocationList() {
 
     return (
         <>
-            <h2>Available Locations</h2>
+            <h2 className={`${styles.subtitle} ${isDarkMode ? styles.darkText : styles.lightText}`}>
+                Available Locations
+            </h2>
             <div className={styles.list}>
                 {locationInfos.map((location) => (
                     <LocationCard key={location.id} location={location} />
