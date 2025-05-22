@@ -37,3 +37,9 @@ body {
   font-weight: 900;
   font-style: normal;
 }
+
+p {
+  max-width: 60ch;
+  margin: 0 auto;
+  line-height: 1.6;
+}
