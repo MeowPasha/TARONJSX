@@ -13,6 +13,7 @@
   border-radius: 10px;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.3s ease;
+  width: 7em;
 }
 
 .likeButton {
