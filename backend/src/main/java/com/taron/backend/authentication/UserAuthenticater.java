@@ -8,9 +8,21 @@ import org.springframework.stereotype.Service;
 
 import com.google.common.hash.Hashing;
 import com.taron.backend.model.User;
+import com.taron.backend.repository.AuthenticationRepository;
+import com.taron.backend.repository.UserRepository;
 
 @Service
 public class UserAuthenticater {
+
+    private UserRepository userRepository;
+    private AuthenticationRepository authenticationRepository;
+
+    public UserAuthenticater(
+            UserRepository userRepository,
+            AuthenticationRepository authenticationRepository) {
+        this.userRepository = userRepository;
+        this.authenticationRepository = authenticationRepository;
+    }
 
     public Optional<User> tryLogin(String name, String password) {
         return Optional.empty();
