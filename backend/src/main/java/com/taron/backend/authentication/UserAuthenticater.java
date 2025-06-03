@@ -1,18 +1,24 @@
 package com.taron.backend.authentication;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.Optional;
 import java.util.Random;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
 
 import com.google.common.hash.Hashing;
 import com.taron.backend.model.User;
 import com.taron.backend.repository.AuthenticationRepository;
+import com.taron.backend.repository.ExampleInserter;
 import com.taron.backend.repository.UserRepository;
 
 @Service
 public class UserAuthenticater {
+    private Logger logger = LoggerFactory.getLogger(ExampleInserter.class);
 
     private UserRepository userRepository;
     private AuthenticationRepository authenticationRepository;
@@ -24,7 +30,13 @@ public class UserAuthenticater {
         this.authenticationRepository = authenticationRepository;
     }
 
-    public Optional<User> tryLogin(String name, String password) {
+    public Optional<User> tryLogin(String userName, String password) {
+        if (userName == null || password == null) {
+            return Optional.empty();
+        }
+        var result = userRepository.findAll(Example.of(new User(null, userName, null)));
+        logger.debug(Arrays.toString(result.toArray()));
+
         return Optional.empty();
     }
 
