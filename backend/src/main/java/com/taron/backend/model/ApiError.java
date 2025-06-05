@@ -1,4 +1,4 @@
-package com.taron.backend.controller;
+package com.taron.backend.model;
 
 import org.springframework.http.HttpStatus;
 
