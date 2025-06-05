@@ -19,13 +19,14 @@ TARONJSX is an web application that helps users identify suitable locations in B
 
 - Create Routes: Add a navigation functionality to your app:
 
-a. /login: a login screen
-b. /locations: a list of locations,
-c. /locations/:id: location’s details screen
-d. /locations/edit/:id: “edit location’s details” screen
-e. /locations/add: “add new location” screen
-f. /about: an actual “About”- or “Imprint”-screen
-g. /error: an “Error” screen to handle errors; it needs to display if something goes wrong like backendfails, user entered wrong path, etc.
+- a. /login: a login screen
+- b. /locations: a list of locations,
+- c. /locations/:id: location’s details screen
+- d. /locations/edit/:id: “edit location’s details” screen
+- e. /locations/add: “add new location” screen
+- f. /about: an actual “About”- or “Imprint”-screen
+- g. /error: an “Error” screen to handle errors; it needs to display if something goes wrong like backendfails, user entered wrong path, etc.
+
 
 - **Login-screen** must display header name + app logo, a footer with a working About/Imprint-lin and a link to privay info. It must display two required input fields (username + password) and a login button. If user enters invalid (username, password) the app should inform the user and contine to display the Login-screen. If it is right then go to -> **LocationsList-screen**.
 
