@@ -1,6 +1,7 @@
 import { DarkModeSwitch } from '../DarkModeSwitch/DarkModeSwitch';
 import { Logo } from '../Logo/Logo';
 import styles from './Header.module.css';
+import { NavLink } from 'react-router-dom';
 
 interface HeaderProps {
   title: string,

@@ -1,0 +1,26 @@
+.aboutContainer {
+  padding: 2rem;
+  background-color: var(--bg);
+  color: var(--text);
+  text-align: center;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.aboutTitle {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+.aboutText {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: var(--secondary);
+  max-width: 65ch;
+  margin: 0 auto;
+}
+
+.highlight {
+  color: var(--primary);
+  font-weight: bold;
+}
