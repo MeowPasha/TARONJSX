@@ -32,4 +32,4 @@ g. /error: an “Error” screen to handle errors; it needs to display if someth
 
 - **CreateNewLocation-screen:** should have a functionality that creates a new location with or without an image, saves it to the backend. Creating a new locations must occur on a separate screen. After a successful save, display the **LocationDetail-screen**. It should have a option that cancels the action and goes back to **LocationList-screen**.
 
-- **Delete Location functionality:** Deletes a location, after success displays the **LocationsList-screen.**
+- **Delete Location functionality:** Deletes a location, after success displays the **LocationsList-screen.** [ ]
