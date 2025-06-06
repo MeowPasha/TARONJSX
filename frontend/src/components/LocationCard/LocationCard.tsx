@@ -2,6 +2,7 @@ import styles from './LocationCard.module.css';
 import type { LocationInfo } from './locationInfo.ts';
 import { Image } from '../Image/Image.tsx';
 import { LikeCounter } from '../LikeCounter/LikeCounter.tsx';
+import { EditButton } from '../EditButton/EditButton.tsx';
 
 
 export function LocationCard({ location }: { location: LocationInfo }) {
@@ -14,6 +15,7 @@ export function LocationCard({ location }: { location: LocationInfo }) {
 
             <div className={styles.likeArea}>
                 <LikeCounter />
+                <EditButton locationId={location.id} />
             </div>
         </div>
     );

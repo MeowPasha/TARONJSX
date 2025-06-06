@@ -1,23 +1,41 @@
 .card {
-    border: 1px;
-    border-radius: 1em;
-    padding: 1em;
-    max-width: 400px;
-    margin: 1em auto;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    background-color: var(--primary)
+  border: 1px solid transparent;
+  border-radius: 1em;
+  padding: 1em;
+  max-width: 400px;
+  margin: 1em auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  background-color: var(--primary);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
 }
 
 .heading {
-    width: max-content;
-    margin-left: auto;
-    margin-right: auto;
+  width: max-content;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .text {
-    color: var(--text)
+  color: var(--text);
 }
 
 .likeArea {
-    display: flex;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem; 
+  margin-top: 1rem;
+}
+
+
+.editArea {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
 }
