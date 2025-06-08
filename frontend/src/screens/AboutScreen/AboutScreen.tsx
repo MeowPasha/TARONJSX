@@ -1,4 +1,4 @@
-import styles from './AboutPage.module.css';
+import styles from './AboutScreen.module.css';
 export function AboutScreen() {
   return (
     <main className={styles.aboutContainer}>
