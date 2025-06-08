@@ -1,6 +1,6 @@
 import { LocationList } from "../../components/LocationList/LocationList.tsx";
 
-export function LoginScreen() {
+export function LocationScreen() {
     return (
         <>
             <LocationList />
