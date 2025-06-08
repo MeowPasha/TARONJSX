@@ -3,12 +3,14 @@ package com.taron.backend.authentication;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 import java.util.Random;
+import java.util.UUID;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import com.google.common.hash.Hashing;
+import com.taron.backend.model.Role;
 import com.taron.backend.model.User;
 import com.taron.backend.model.UserDBRecord;
 import com.taron.backend.repository.UserDBRecordRepository;
@@ -30,13 +32,43 @@ public class UserAuthenticater {
             return Optional.empty();
         }
 
-        return userDBRecordRepository.findAll()
+        return this.userDBRecordRepository.findAll()
                 .stream()
                 .filter(userDBRecord -> userDBRecord.name().equalsIgnoreCase(userName))
                 .filter(userDBRecord -> userDBRecord.passwordHash()
                         .equals(calcHash(password, userDBRecord.passwordSalt())))
-                .map(userDBRecord -> UserDBRecord.getUser(userDBRecord))
+                .map(userDBRecord -> userDBRecord.getUser())
                 .findFirst();
+    }
+
+    public Optional<User> tryRegister(String userName, String password) {
+        if (userName == null || password == null) {
+            return Optional.empty();
+        }
+        if (!chechPasswordQuality(password)) {
+            return Optional.empty();
+        }
+
+        Optional<UserDBRecord> optionalUserDBRecord = this.userDBRecordRepository.findAll()
+                .stream()
+                .filter(userDBRecord -> userDBRecord.name().equalsIgnoreCase(userName))
+                .findAny();
+
+        if (optionalUserDBRecord.isPresent()) {
+            return Optional.empty();
+        }
+
+        var salt = getRandomString(10);
+
+        var newUserDBRecord = new UserDBRecord(
+                UUID.randomUUID().toString(),
+                userName,
+                Role.NORMAL,
+                calcHash(password, salt),
+                salt);
+
+        this.userDBRecordRepository.save(newUserDBRecord);
+        return Optional.of(newUserDBRecord.getUser());
     }
 
     public static boolean chechPasswordQuality(String password) {

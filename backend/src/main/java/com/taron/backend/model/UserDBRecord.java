@@ -9,8 +9,8 @@ public record UserDBRecord(
                 String passwordHash,
                 String passwordSalt) {
 
-        public static User getUser(UserDBRecord userDBRecord) {
-                return new User(userDBRecord.id(), userDBRecord.name(), userDBRecord.role());
+        public User getUser() {
+                return new User(this.id(), this.name(), this.role());
         }
 
         public static UserDBRecord getExampleAdmina() {
