@@ -1,4 +1,4 @@
-import{
+import {
   BrowserRouter as Router,
   Routes,
   Route,
@@ -8,7 +8,7 @@ import{
 import { Header } from './components/Header/Header.tsx';
 import { Footer } from './components/Footer/Footer.tsx';
 import { LocationList } from './components/LocationList/LocationList.tsx';
-import {AboutPage} from './components/Pages/AboutPage/AboutPage.tsx';
+import { AboutScreen } from './screens/AboutScreen/AboutScreen.tsx';
 import styles from './App.module.css';
 
 export function App() {
@@ -31,7 +31,7 @@ export function App() {
               </>
             }
           />
-          <Route path="/about" element={<AboutPage />} />
+          <Route path="/about" element={<AboutScreen />} />
         </Routes>
       </main>
 
