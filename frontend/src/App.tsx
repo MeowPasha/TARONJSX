@@ -5,11 +5,13 @@ import { Outlet } from 'react-router-dom';
 
 export function App() {
   return (
-    <main className={styles.appContent}>
+    <>
       <Header title="TARONJSX" />
-      <Outlet />
+      <main className={styles.appContent}>
+        <Outlet />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }
 
