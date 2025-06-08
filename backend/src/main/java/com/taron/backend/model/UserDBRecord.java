@@ -9,6 +9,10 @@ public record UserDBRecord(
                 String passwordHash,
                 String passwordSalt) {
 
+        public static User getUser(UserDBRecord userDBRecord) {
+                return new User(userDBRecord.id(), userDBRecord.name(), userDBRecord.role());
+        }
+
         public static UserDBRecord getExampleAdmina() {
                 String password = "admina";
                 String salt = "somethingsalty";

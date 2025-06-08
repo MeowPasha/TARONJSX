@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import com.google.common.hash.Hashing;
 import com.taron.backend.model.User;
+import com.taron.backend.model.UserDBRecord;
 import com.taron.backend.repository.UserDBRecordRepository;
 import com.taron.backend.repository.ExampleInserter;
 
@@ -28,7 +29,14 @@ public class UserAuthenticater {
         if (userName == null || password == null) {
             return Optional.empty();
         }
-        return Optional.empty();
+
+        return userDBRecordRepository.findAll()
+                .stream()
+                .filter(userDBRecord -> userDBRecord.name().equalsIgnoreCase(userName))
+                .filter(userDBRecord -> userDBRecord.passwordHash()
+                        .equals(calcHash(password, userDBRecord.passwordSalt())))
+                .map(userDBRecord -> UserDBRecord.getUser(userDBRecord))
+                .findFirst();
     }
 
     public static boolean chechPasswordQuality(String password) {
