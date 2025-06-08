@@ -1,12 +1,13 @@
+import { Link } from 'react-router-dom'
 import styles from './Footer.module.css'
 
 export function Footer() {
     return (
         <footer className={styles.appFooter}>
             <nav>
-                <a href='/about'>About us</a>
+                <Link to="/about">About</Link>
                 <span> | </span>
-                <a href='/legal'>Legal Notice</a>
+                <Link to="/legal">Legal Notice</Link>
             </nav>
         </footer>
     )
