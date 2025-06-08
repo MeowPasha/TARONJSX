@@ -50,16 +50,8 @@ public class UserAuthenticater {
     }
 
     public static String calcHash(String password, String salt) {
-        salt = correctSalt(salt);
         String stringToHash = password + salt;
         return Hashing.sha256().hashString(stringToHash, StandardCharsets.UTF_8).toString();
-    }
-
-    public static String correctSalt(String salt) {
-        if (salt == null || salt.length() < 10) {
-            return getRandomString(10);
-        }
-        return salt;
     }
 
     public static String getRandomString(int length) {
