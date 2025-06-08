@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { DarkModeSwitch } from '../DarkModeSwitch/DarkModeSwitch';
 import { Logo } from '../Logo/Logo';
 import styles from './Header.module.css';
@@ -13,6 +14,9 @@ export function Header({ title }: HeaderProps) {
         <Logo />
         <h1 className={styles.appTitle}>{title}</h1>
       </div>
+      <nav>
+        <Link to="login">login</Link>
+      </nav>
       <DarkModeSwitch />
     </header>
   );
