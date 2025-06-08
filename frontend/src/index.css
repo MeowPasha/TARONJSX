@@ -24,6 +24,10 @@
   --logoColor: linear-gradient(33deg, #48d5e7, #e684a5);
 }
 
+main {
+  margin: 0;
+}
+
 body {
   margin: 0;
   background-color: var(--bg);
@@ -42,4 +46,19 @@ p {
   max-width: 60ch;
   margin: 0 auto;
   line-height: 1.6;
+}
+
+nav {
+  list-style: none;
+}
+
+nav a {
+  text-decoration: none;
+  color: #374151;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #3b82f6;
 }
