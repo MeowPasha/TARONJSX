@@ -7,12 +7,17 @@ import com.taron.backend.model.User;
 
 import java.util.Optional;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController()
 public class AuthenticationController {
+
+    private Logger logger = LoggerFactory.getLogger(AuthenticationController.class);
     private UserAuthenticater userAuthenticater;
 
     public AuthenticationController(UserAuthenticater userAuthenticater) {
@@ -20,7 +25,10 @@ public class AuthenticationController {
     }
 
     @GetMapping("auth/login")
-    public ResponseEntity<Optional<User>> trylogin() {
-        return new ResponseEntity<Optional<User>>(Optional.of(User.getExampleAdmina()), HttpStatus.OK);
+    public ResponseEntity<Optional<User>> trylogin(@RequestParam String username, @RequestParam String password) {
+        logger.debug(username + " " + password);
+        var optionalUser = this.userAuthenticater.tryLogin(username, password);
+        var status = optionalUser.isPresent() ? HttpStatus.OK : HttpStatus.UNAUTHORIZED;
+        return new ResponseEntity<Optional<User>>(optionalUser, status);
     }
 }

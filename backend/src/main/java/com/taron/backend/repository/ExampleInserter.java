@@ -7,22 +7,18 @@ import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
 import com.taron.backend.model.Location;
-import com.taron.backend.model.User;
-import com.taron.backend.model.UserAuthenticationRecord;
+import com.taron.backend.model.UserDBRecord;
 
 @Component
 public class ExampleInserter {
     private Logger logger = LoggerFactory.getLogger(ExampleInserter.class);
 
     private LocationRepository locationRepository;
-    private UserRepository userRepository;
-    private AuthenticationRepository authenticationRepository;
+    private UserDBRecordRepository authenticationRepository;
 
     ExampleInserter(LocationRepository locationRepository,
-            UserRepository userRepository,
-            AuthenticationRepository authenticationRepository) {
+            UserDBRecordRepository authenticationRepository) {
         this.locationRepository = locationRepository;
-        this.userRepository = userRepository;
         this.authenticationRepository = authenticationRepository;
     }
 
@@ -39,10 +35,7 @@ public class ExampleInserter {
         locationRepository.save(Location.getExampleTempelhof());
         locationRepository.save(Location.getExampleWithNoImage());
 
-        userRepository.save(User.getExampleAdmina());
-        userRepository.save(User.getExampleNormalo());
-
-        authenticationRepository.save(UserAuthenticationRecord.getExampleAdmina());
-        authenticationRepository.save(UserAuthenticationRecord.getExampleNormalo());
+        authenticationRepository.save(UserDBRecord.getExampleAdmina());
+        authenticationRepository.save(UserDBRecord.getExampleNormalo());
     }
 }
