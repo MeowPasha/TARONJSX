@@ -3,7 +3,7 @@ package com.taron.backend.controller;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.taron.backend.authentication.UserAuthenticater;
-import com.taron.backend.model.Result;
+import com.taron.backend.service.ResponseService;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,12 +25,12 @@ public class AuthenticationController {
     @GetMapping("auth/login")
     public ResponseEntity<?> tryLogin(@RequestParam String username, @RequestParam String password) {
         var result = this.userAuthenticater.tryLogin(username, password);
-        return Result.createResponse(result);
+        return ResponseService.create(result);
     }
 
     @PostMapping("auth/register")
     public ResponseEntity<?> tryRegister(@RequestParam String username, @RequestParam String password) {
         var result = this.userAuthenticater.tryRegister(username, password);
-        return Result.createResponse(result);
+        return ResponseService.create(result);
     }
 }

@@ -2,8 +2,8 @@ package com.taron.backend.controller;
 
 import org.springframework.web.bind.annotation.RestController;
 
-import com.taron.backend.model.User;
-import com.taron.backend.repository.UserDBRecordRepository;
+import com.taron.backend.service.ResponseService;
+import com.taron.backend.service.UserService;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,21 +15,15 @@ import org.springframework.web.bind.annotation.PathVariable;
 public class UserController {
     private Logger logger = LoggerFactory.getLogger(UserController.class);
 
-    private UserDBRecordRepository userDBRecordRepository;
+    private UserService userService;
 
-    public UserController(UserDBRecordRepository userDBRecordRepository) {
-        this.userDBRecordRepository = userDBRecordRepository;
+    public UserController(UserService userService) {
+        this.userService = userService;
     }
 
     @GetMapping("api/user/{id}")
     public ResponseEntity<?> getUserById(@PathVariable String id) {
-        var optionalUserDBRecord = this.userDBRecordRepository.findById(id);
-        User user;
-        if (optionalUserDBRecord.isEmpty()) {
-            return ResponseEntity.notFound().build();
-        } else {
-            user = optionalUserDBRecord.get().getUser();
-        }
-        return ResponseEntity.ok(user);
+        var optionalUser = this.userService.getUserById(id);
+        return ResponseService.create(optionalUser);
     }
 }
