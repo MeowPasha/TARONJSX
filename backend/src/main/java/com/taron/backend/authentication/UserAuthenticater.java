@@ -5,8 +5,6 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.UUID;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import com.google.common.hash.Hashing;
@@ -15,11 +13,9 @@ import com.taron.backend.model.Role;
 import com.taron.backend.model.User;
 import com.taron.backend.model.UserDBRecord;
 import com.taron.backend.repository.UserDBRecordRepository;
-import com.taron.backend.repository.ExampleInserter;
 
 @Service
 public class UserAuthenticater {
-    private Logger logger = LoggerFactory.getLogger(ExampleInserter.class);
 
     private UserDBRecordRepository userDBRecordRepository;
 
