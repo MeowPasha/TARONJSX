@@ -32,12 +32,6 @@ public class Result<T> {
         return Result.ok(optional.get());
     }
 
-    public static <T> ResponseEntity<?> createResponse(Result<T> result) {
-        if (result.sucess)
-            return new ResponseEntity<>(result.getData(), HttpStatus.OK);
-        return new ResponseEntity<>(result.getError(), HttpStatus.valueOf(result.getError().code()));
-    }
-
     public T getData() {
         return data;
     }
