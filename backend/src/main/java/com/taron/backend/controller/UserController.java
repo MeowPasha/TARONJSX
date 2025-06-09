@@ -24,6 +24,7 @@ public class UserController {
     @GetMapping("api/user/{id}")
     public ResponseEntity<?> getUserById(@PathVariable String id) {
         var optionalUser = this.userService.getUserById(id);
+        logger.info("GET api/user/{" + id + "} " + optionalUser);
         return ResponseService.create(optionalUser);
     }
 }
