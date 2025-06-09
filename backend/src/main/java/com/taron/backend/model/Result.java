@@ -44,4 +44,9 @@ public class Result<T> {
         return sucess;
     }
 
+    @Override
+    public String toString() {
+        return "Result [data=" + data + ", error=" + error + ", sucess=" + sucess + "]";
+    }
+
 }
