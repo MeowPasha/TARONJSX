@@ -5,19 +5,24 @@ import org.springframework.web.bind.annotation.RestController;
 import com.taron.backend.model.Location;
 import com.taron.backend.repository.LocationRepository;
 import com.taron.backend.service.LocationService;
+import com.taron.backend.service.ResponseService;
 
 import java.util.List;
-import java.util.Optional;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController()
 public class LocationController {
+
+    private Logger logger = LoggerFactory.getLogger(LocationController.class);
 
     private LocationRepository locationRepository;
     private LocationService locationService;
@@ -27,30 +32,34 @@ public class LocationController {
         this.locationService = locatioService;
     }
 
-    @GetMapping("/api/location/all")
+    @GetMapping("/api/location")
     public List<Location> getLocationAll() {
         return this.locationRepository.findAll();
     }
 
-    @GetMapping("/api/location")
-    public Optional<Location> getLocationById(@RequestParam String id) {
+    @GetMapping("/api/location/{id}")
+    public ResponseEntity<?> getLocationById(@PathVariable() String id) {
         var optLocation = this.locationRepository.findById(id);
-        return optLocation;
+        return ResponseService.create(optLocation);
     }
 
     @PostMapping("/api/location")
-    public void postLocationById(@RequestBody Location location) throws Exception {
-        this.locationService.save(location);
+    public ResponseEntity<?> postLocationById(@RequestBody Location location) throws Exception {
+        var result = this.locationService.save(location);
+        logger.info("POST /api/location " + result);
+        return ResponseService.create(result);
     }
 
     @PatchMapping("/api/location")
-    public Optional<Location> patchLocationById(@RequestParam String id) throws Exception {
-        throw new Exception("Not Implemented");
+    public ResponseEntity<?> patchLocationById(@RequestBody Location location) throws Exception {
+        var result = this.locationService.patch(location);
+        logger.info("POST /api/location " + result);
+        return ResponseService.create(result);
     }
 
-    @DeleteMapping("/api/location")
-    public Optional<Location> deleteLocationById(@RequestParam String id) {
-        this.locationRepository.deleteById(id);
-        return Optional.empty();
+    @DeleteMapping("/api/location/{id}")
+    public ResponseEntity<?> deleteLocationById(@PathVariable() String id) {
+        var result = this.locationService.deleteById(id);
+        return ResponseService.create(result);
     }
 }
