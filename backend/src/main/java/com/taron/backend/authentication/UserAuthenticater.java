@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import com.google.common.hash.Hashing;
+import com.taron.backend.model.Result;
 import com.taron.backend.model.Role;
 import com.taron.backend.model.User;
 import com.taron.backend.model.UserDBRecord;
@@ -27,9 +28,12 @@ public class UserAuthenticater {
         this.userDBRecordRepository = userDBRecordRepository;
     }
 
-    public Optional<User> tryLogin(String userName, String password) {
-        if (userName == null || password == null) {
-            return Optional.empty();
+    public Result<User> tryLogin(String userName, String password) {
+        if (userName == null) {
+            return Result.error(400, "no username");
+        }
+        if (password == null) {
+            return Result.error(400, "no password");
         }
 
         return this.userDBRecordRepository.findAll()
@@ -38,15 +42,20 @@ public class UserAuthenticater {
                 .filter(userDBRecord -> userDBRecord.passwordHash()
                         .equals(calcHash(password, userDBRecord.passwordSalt())))
                 .map(userDBRecord -> userDBRecord.getUser())
-                .findFirst();
+                .findFirst()
+                .map(Result::ok)
+                .orElseGet(() -> Result.error(401, "username or password are wrong"));
     }
 
-    public Optional<User> tryRegister(String userName, String password) {
-        if (userName == null || password == null) {
-            return Optional.empty();
+    public Result<User> tryRegister(String userName, String password) {
+        if (userName == null) {
+            return Result.error(400, "no username");
+        }
+        if (password == null) {
+            return Result.error(400, "no password");
         }
         if (!chechPasswordQuality(password)) {
-            return Optional.empty();
+            return Result.error(400, "password to short");
         }
 
         Optional<UserDBRecord> optionalUserDBRecord = this.userDBRecordRepository.findAll()
@@ -55,7 +64,7 @@ public class UserAuthenticater {
                 .findAny();
 
         if (optionalUserDBRecord.isPresent()) {
-            return Optional.empty();
+            return Result.error(400, "username not available");
         }
 
         var salt = getRandomString(10);
@@ -68,7 +77,7 @@ public class UserAuthenticater {
                 salt);
 
         this.userDBRecordRepository.save(newUserDBRecord);
-        return Optional.of(newUserDBRecord.getUser());
+        return Result.ok(newUserDBRecord.getUser());
     }
 
     public static boolean chechPasswordQuality(String password) {
