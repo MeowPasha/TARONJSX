@@ -67,7 +67,7 @@ public class UserAuthenticater {
             return Result.error(400, "username not available");
         }
 
-        var salt = getRandomString(10);
+        var salt = getRandomString(24);
 
         var newUserDBRecord = new UserDBRecord(
                 UUID.randomUUID().toString(),
