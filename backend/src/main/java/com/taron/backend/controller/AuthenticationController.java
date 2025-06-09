@@ -25,12 +25,14 @@ public class AuthenticationController {
     @GetMapping("auth/login")
     public ResponseEntity<?> tryLogin(@RequestParam String username, @RequestParam String password) {
         var result = this.userAuthenticater.tryLogin(username, password);
+        logger.info("GET auth/login " + result);
         return ResponseService.create(result);
     }
 
     @PostMapping("auth/register")
     public ResponseEntity<?> tryRegister(@RequestParam String username, @RequestParam String password) {
         var result = this.userAuthenticater.tryRegister(username, password);
+        logger.info("GET auth/register " + result);
         return ResponseService.create(result);
     }
 }
