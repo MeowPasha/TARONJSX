@@ -3,7 +3,6 @@ package com.taron.backend.model;
 import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 
 public class Result<T> {
     private T data;
