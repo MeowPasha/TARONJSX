@@ -14,10 +14,12 @@ export function Header({ title }: HeaderProps) {
         <Logo />
         <h1 className={styles.appTitle}>{title}</h1>
       </div>
-      <nav>
-        <NavButton title={'login'} route={'/login'} />
-      </nav>
-      <DarkModeSwitch />
+      <div className={styles.menu}>
+        <nav>
+          <NavButton title={'login'} route={'/login'} />
+        </nav>
+        <DarkModeSwitch />
+      </div>
     </header>
   );
 };

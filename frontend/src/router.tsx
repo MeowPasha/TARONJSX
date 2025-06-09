@@ -6,6 +6,7 @@ import ErrorScreen from "./screens/ErrorScreen/ErrorScreen";
 import LoginScreen from "./screens/LoginScreen/LoginScreen";
 import { LocationList } from "./components/LocationList/LocationList.tsx";
 import { LocationDetailScreen } from "./screens/LocationDetailScreen/LocationDetailScreen.tsx";
+import { LocationScreen } from "./screens/LocationScreen/LocationScreen.tsx";
 
 export const router = createBrowserRouter([
     {
@@ -15,6 +16,10 @@ export const router = createBrowserRouter([
         children: [
             {
                 path: "",
+                element: <LocationScreen />
+            },
+            {
+                path: "/welcome",
                 element: <WelcomeScreen />
             },
             {

@@ -24,13 +24,13 @@
   animation: glow 2s ease-in-out infinite alternate;
 }
 
-.themeToggle {
-  padding: 0.5rem 1rem;
-  font-size: 1.6rem;
-  border-radius: 50%;
-  border: none;
-  cursor: pointer;
-  background: linear-gradient(135deg, #000000 0%, #000000 100%);
-  color: white;
-  box-shadow: 1;
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.menu nav {
+  display: flex;
+  gap: 1rem;
 }
