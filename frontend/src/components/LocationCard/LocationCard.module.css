@@ -7,12 +7,6 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   background-color: var(--primary);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-  cursor: pointer;
-}
-
-.card:hover {
-  transform: scale(1.02);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
 }
 
 .heading {
@@ -29,7 +23,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 1rem; 
+  gap: 1rem;
   margin-top: 1rem;
 }
 
