@@ -16,11 +16,6 @@ export default function LoginForm() {
 
     const login = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-
-        console.log("Logging in with:");
-        console.log("Username:", usernameInputValue);
-        console.log("Password:", passwordInputValue);
-
         const username = usernameInputValue;
         const password = passwordInputValue;
         setUsername("");
@@ -36,11 +31,9 @@ export default function LoginForm() {
                 const data: User = await response.json();
                 setUser(data);
                 navigate("/")
-            } else if (response.status === 401) {
+            } {
                 const ErrorDetails: ErrorDetails = await response.json();
                 alert(ErrorDetails.message); //TODO replace alert
-            } else {
-                console.error("Unerwarteter Fehler:", response.status);
             }
         } catch (error) {
             navigate("/error")
