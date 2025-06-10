@@ -4,7 +4,6 @@ import AboutScreen from "./screens/AboutScreen/AboutScreen";
 import WelcomeScreen from "./screens/WelcomScreen/WelcomScreen";
 import ErrorScreen from "./screens/ErrorScreen/ErrorScreen";
 import LoginScreen from "./screens/LoginScreen/LoginScreen";
-import { LocationList } from "./components/LocationList/LocationList.tsx";
 import LocationDetailScreen from "./screens/LocationDetailScreen/LocationDetailScreen.tsx";
 import LocationScreen from "./screens/LocationScreen/LocationScreen.tsx";
 import RegisterScreen from "./screens/RegisterScreen/RegisterScreen.tsx";
@@ -37,7 +36,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/locations",
-                element: <LocationList />
+                element: <LocationScreen />
             },
             {
                 path: "/locations/:id",
