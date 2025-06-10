@@ -5,3 +5,5 @@ export interface User {
     name: string,
     role: Role
 }
+
+export const unknownUser: User = { id: "0", name: "", role: "NORMAL" };
