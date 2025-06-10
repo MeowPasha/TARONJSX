@@ -1,11 +1,11 @@
 import type { LocationInfo } from '../LocationCard/locationInfo';
 
-const host = import.meta.env.VITE_API_URL
+const HOST = import.meta.env.VITE_API_URL
+const URL_LOCATION = HOST + '/api/location';
 
 export default async function fetchLocationInfos(): Promise<LocationInfo[]> {
-    const url = host + '/api/location';
     try {
-        const response = await fetch(url);
+        const response = await fetch(URL_LOCATION);
         if (!response.ok) {
             throw new Error(`Response status: ${response.status}`);
         }
