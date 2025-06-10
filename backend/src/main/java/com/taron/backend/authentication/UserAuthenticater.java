@@ -5,6 +5,8 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.UUID;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import com.google.common.hash.Hashing;
@@ -17,6 +19,8 @@ import com.taron.backend.repository.UserDBRecordRepository;
 @Service
 public class UserAuthenticater {
 
+    private Logger logger = LoggerFactory.getLogger(UserAuthenticater.class);
+
     private UserDBRecordRepository userDBRecordRepository;
 
     public UserAuthenticater(
@@ -25,6 +29,7 @@ public class UserAuthenticater {
     }
 
     public Result<User> tryLogin(String userName, String password) {
+        logger.debug("tryLogin userName: " + userName + ", password: " + password);
         if (userName == null) {
             return Result.error(400, "no username");
         }
@@ -44,6 +49,7 @@ public class UserAuthenticater {
     }
 
     public Result<User> tryRegister(String userName, String password) {
+        logger.debug("tryRegister userName: " + userName + ", password: " + password);
         if (userName == null) {
             return Result.error(400, "no username");
         }
