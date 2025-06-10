@@ -1,4 +1,4 @@
-export function WelcomeScreen() {
+export default function WelcomeScreen() {
     return (
         <>
             <h1>Welcome to TARONJSX</h1>

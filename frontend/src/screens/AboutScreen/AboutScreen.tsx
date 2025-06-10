@@ -1,5 +1,5 @@
 import styles from './AboutScreen.module.css';
-export function AboutScreen() {
+export default function AboutScreen() {
   return (
     <main className={styles.aboutContainer}>
       <h1 className={styles.aboutTitle}>About TARONJSX</h1>
