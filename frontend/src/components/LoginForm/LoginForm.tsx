@@ -1,16 +1,15 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLocalStorage } from "../../hooks/UseLocalStorage";
-import type { User } from "../../types/User.interface";
+import { unknownUser, type User } from "../../types/User.interface";
 import type { ErrorDetails } from "../../types/ErrorDetails.interface";
 
 const HOST = import.meta.env.VITE_API_URL
 const URL_LOGIN = `${HOST}/auth/login`;
-const noUser: User = { id: "0", name: "", role: "NORMAL" };
 
 export default function LoginForm() {
     const navigate = useNavigate();
-    const [_, setUser] = useLocalStorage("user", noUser);
+    const [_, setUser] = useLocalStorage("user", unknownUser);
     const [usernameInputValue, setUsername] = useState("");
     const [passwordInputValue, setPassword] = useState("");
 
