@@ -17,6 +17,7 @@ export function Header({ title }: HeaderProps) {
   const [showLoginAndRegister, setShowLoginAndRegister] = useState(true);
   const [showLogout, setShowLogout] = useState(false);
   const [user, setUser] = useLocalStorage("user", unknownUser);
+  const isLoggedIn = user.name !== "" && user.id !== unknownUser.id;
 
   useEffect(() => {
     const isUnknownUser = user.id == unknownUser.id;
@@ -36,14 +37,14 @@ export function Header({ title }: HeaderProps) {
       </div>
       <div className={styles.menu}>
         <nav>
-          {location.pathname !== "/" &&
-            <NavButton title={'Home'} route={'/'} />}
-          {showLoginAndRegister &&
-            <NavButton title={'Login'} route={'/login'} />}
-          {showLoginAndRegister &&
-            <NavButton title={'Register'} route={'/register'} />}
-          {showLogout &&
-            <LogoutButton />}
+          {!isLoggedIn && (
+            <>
+              <NavButton title="Login" route="/login" />
+              <NavButton title="Register" route="/register" />
+            </>
+          )}
+
+          {isLoggedIn && <LogoutButton />}
         </nav>
         <DarkModeSwitch />
       </div>

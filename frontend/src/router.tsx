@@ -15,6 +15,10 @@ export const router = createBrowserRouter([
         errorElement: <ErrorScreen />,
         children: [
             {
+                path: "/login",
+                element: <LoginScreen />
+            },
+            {
                 path: "",
                 element: <LocationScreen />
             },
@@ -25,10 +29,6 @@ export const router = createBrowserRouter([
             {
                 path: "/about",
                 element: <AboutScreen />
-            },
-            {
-                path: "/login",
-                element: <LoginScreen />
             },
             {
                 path: "/register",

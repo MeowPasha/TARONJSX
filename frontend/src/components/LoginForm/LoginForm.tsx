@@ -32,7 +32,7 @@ export default function LoginForm() {
                 const data: User = await response.json();
                 setUser(data);
                 navigate("/")
-            } {
+            } else {
                 const ErrorDetails: ErrorDetails = await response.json();
                 alert(ErrorDetails.message); //TODO replace alert
             }

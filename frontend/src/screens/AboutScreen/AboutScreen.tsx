@@ -11,8 +11,8 @@ export default function AboutScreen() {
         Renewable energy, especially solar power, plays a crucial role in combating climate change and reducing dependency on fossil fuels.
         By facilitating easier access to solar energy options, TARONJSX empowers individuals to contribute actively to a greener and more sustainable future.
 
-        We would like to acknowledge the contributions of the two developers behind TARONJSX, <strong>Leon Volbracht</strong> and <strong>Tarik Selcuk Balci</strong>
-        whose passion for clean energy and sustainable technology brought this project to life.
+        We would like to acknowledge the contributions of the two developers behind TARONJSX, <strong>Leon Volbracht</strong> and <strong>Tarik Selcuk Balci</strong> whose 
+        passion for clean energy and sustainable technology brought this project to life.
       </p>
     </main>
   );
