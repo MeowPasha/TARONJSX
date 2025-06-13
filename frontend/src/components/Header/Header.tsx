@@ -37,6 +37,8 @@ export function Header({ title }: HeaderProps) {
       </div>
       <div className={styles.menu}>
         <nav>
+          {isLoggedIn && <NavButton title="Home" route="/" />}
+
           {!isLoggedIn && (
             <>
               <NavButton title="Login" route="/login" />

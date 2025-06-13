@@ -9,6 +9,7 @@ export function LogoutButton() {
   const handleLogout = () => {
     setUser(unknownUser);
     navigate("/login");
+    window.location.reload();
   };
 
   return (

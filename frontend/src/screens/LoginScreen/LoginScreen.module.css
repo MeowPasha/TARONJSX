@@ -67,3 +67,13 @@ h1 {
   transform: scale(1.03);
   box-shadow: 0 4px 12px rgba(255, 64, 129, 0.3);
 }
+
+.errorMessage {
+  color: #a94442;
+  background-color: #f2dede;
+  border: 1px solid #ebccd1;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}

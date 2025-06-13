@@ -30,7 +30,7 @@ export default function RegisterForm() {
             if (response.status === 200) {
                 const data: User = await response.json();
                 setUser(data);
-                navigate("/")
+                navigate("/login")
             } else {
                 const ErrorDetails: ErrorDetails = await response.json();
                 alert(ErrorDetails.message); //TODO replace alert
