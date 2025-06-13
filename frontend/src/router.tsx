@@ -7,6 +7,7 @@ import LoginScreen from "./screens/LoginScreen/LoginScreen";
 import LocationDetailScreen from "./screens/LocationDetailScreen/LocationDetailScreen.tsx";
 import LocationScreen from "./screens/LocationScreen/LocationScreen.tsx";
 import RegisterScreen from "./screens/RegisterScreen/RegisterScreen.tsx";
+import LegalNoticeScreen from "./screens/LegalNoticeScreen/LegalNoticeScreen.tsx";
 
 export const router = createBrowserRouter([
     {
@@ -54,6 +55,11 @@ export const router = createBrowserRouter([
                 path: "/error",
                 element: <ErrorScreen />
             },
+            {
+                path: "/legal",
+                element: <LegalNoticeScreen />
+            },
+
 
         ]
     },
