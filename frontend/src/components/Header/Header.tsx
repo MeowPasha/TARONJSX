@@ -37,11 +37,11 @@ export function Header({ title }: HeaderProps) {
       <div className={styles.menu}>
         <nav>
           {location.pathname !== "/" &&
-            <NavButton title={'home'} route={'/'} />}
+            <NavButton title={'Home'} route={'/'} />}
           {showLoginAndRegister &&
-            <NavButton title={'login'} route={'/login'} />}
+            <NavButton title={'Login'} route={'/login'} />}
           {showLoginAndRegister &&
-            <NavButton title={'register'} route={'/register'} />}
+            <NavButton title={'Register'} route={'/register'} />}
           {showLogout &&
             <LogoutButton />}
         </nav>

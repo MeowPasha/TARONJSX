@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLocalStorage } from "../../hooks/UseLocalStorage";
 import { unknownUser, type User } from "../../types/User.interface";
+import styles from "../../screens/LoginScreen/LoginScreen.module.css";
 import type { ErrorDetails } from "../../types/ErrorDetails.interface";
 
 const HOST = import.meta.env.VITE_API_URL
@@ -41,22 +42,24 @@ export default function RegisterForm() {
 
     return (
         <>
-            <form onSubmit={register}>
-                <label htmlFor="username">username</label>
+            <form onSubmit={register} className={styles.form}>
+                <label htmlFor="username" className={styles.label}>Username</label>
                 <input
                     type="text"
                     value={usernameInputValue}
                     onChange={(event) => setUsername(event.target.value)}
                     required
+                    className={styles.input}
                 />
-                <label htmlFor="password">password</label>
+                <label htmlFor="password" className={styles.label}>Password</label>
                 <input
                     type="password"
                     value={passwordInputValue}
                     onChange={(event) => setPassword(event.target.value)}
                     required
+                    className={styles.input}
                 />
-                <button type="submit">register</button>
+                <button type="submit" className={styles.button}>Register</button>
             </form>
         </>
     );
