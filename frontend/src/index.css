@@ -4,6 +4,10 @@
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
+
+  --highlight_1: #00bcd4;
+  --highlight_2: #ff4081;
+  --logoColor: linear-gradient(33deg, var(--highlight_1), var(--highlight_2));
 }
 
 .dark {
@@ -12,7 +16,7 @@
   --primary: #2c3649;
   --secondary: #8996ad;
   --discreet: #1c1d1f;
-  --logoColor: linear-gradient(33deg, #00bcd4, #ff4081);
+
 }
 
 .light {
@@ -21,7 +25,6 @@
   --primary: #d1d9e9;
   --secondary: #4a5568;
   --discreet: #e0e0e0;
-  --logoColor: linear-gradient(33deg, #48d5e7, #e684a5);
 }
 
 main {
@@ -84,4 +87,36 @@ button:active {
 button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  width: 100%;
+  max-width: 400px;
+  border: 2px solid #00bcd4;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 0 20px rgba(0, 188, 212, 0.2);
+}
+
+.label {
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.input {
+  padding: 0.75rem;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.3s ease;
+}
+
+.input:focus {
+  border-color: #00bcd4;
+  outline: none;
 }
