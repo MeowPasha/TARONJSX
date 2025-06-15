@@ -1,4 +1,4 @@
-export interface LocationInfo {
+export interface Location {
     id: string,
     name: string,
     street: string,
@@ -6,5 +6,6 @@ export interface LocationInfo {
     city: string,
     description: string,
     imageUrl?: string,
-    imageAlt?: string
+    imageAlt?: string,
+    creatorId: string,
 }
