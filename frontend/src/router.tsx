@@ -9,6 +9,7 @@ import LocationScreen from "./screens/LocationScreen/LocationScreen.tsx";
 import RegisterScreen from "./screens/RegisterScreen/RegisterScreen.tsx";
 import LegalNoticeScreen from "./screens/LegalNoticeScreen/LegalNoticeScreen.tsx";
 import { LocationEditScreen } from "./screens/LocationEditScreen/LocationEditScreen.tsx";
+import { LocationAddScreen } from "./screens/LocationAddScreen/LocationAddScreen.tsx";
 
 export const router = createBrowserRouter([
     {
@@ -50,7 +51,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/locations/add",
-                element: <LocationDetailScreen />
+                element: <LocationAddScreen />
             },
             {
                 path: "/error",
