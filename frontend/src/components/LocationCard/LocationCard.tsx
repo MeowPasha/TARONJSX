@@ -5,7 +5,7 @@ import { LikeCounter } from '../LikeCounter/LikeCounter.tsx';
 import { EditButton } from '../EditButton/EditButton.tsx';
 
 
-export function LocationCard({ location }: { location: Location }) {
+export function LocationCard({ location, showEditButton = false, showLike = false }: { location: Location, showEditButton?: boolean, showLike?: boolean }) {
     return (
         <div className={styles.card}>
             <h2 className={styles.heading}>{location.name}</h2>
@@ -14,8 +14,8 @@ export function LocationCard({ location }: { location: Location }) {
             <Image url={location.imageUrl} alt={location.imageAlt} />
 
             <div className={styles.likeArea}>
-                <LikeCounter />
-                <EditButton locationId={location.id} />
+                {showLike ?? <LikeCounter />}
+                {showEditButton ?? <EditButton locationId={location.id} />}
             </div>
         </div>
     );
