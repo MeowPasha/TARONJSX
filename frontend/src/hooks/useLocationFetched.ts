@@ -25,7 +25,7 @@ async function fetchLocation(id: string): Promise<Location> {
  * @param id the id of the location to fetch
  * @returns tuple with the location and a function to set the location
  */
-export function useLocationFetch(id: string): [Location, (value: Location) => void] {
+export function useLocationFetched(id: string | undefined): [Location, (value: Location) => void] {
     const [location, setLocation] = useLocation();
 
     useEffect(() => {
