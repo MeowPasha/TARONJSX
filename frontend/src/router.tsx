@@ -8,8 +8,8 @@ import LocationDetailScreen from "./screens/LocationDetailScreen/LocationDetailS
 import LocationScreen from "./screens/LocationScreen/LocationScreen.tsx";
 import RegisterScreen from "./screens/RegisterScreen/RegisterScreen.tsx";
 import LegalNoticeScreen from "./screens/LegalNoticeScreen/LegalNoticeScreen.tsx";
-import { LocationEditScreen } from "./screens/LocationEditScreen/LocationEditScreen.tsx";
-import { LocationAddScreen } from "./screens/LocationAddScreen/LocationAddScreen.tsx";
+import LocationEditScreen from "./screens/LocationEditScreen/LocationEditScreen.tsx";
+import LocationAddScreen from "./screens/LocationAddScreen/LocationAddScreen.tsx";
 
 export const router = createBrowserRouter([
     {
