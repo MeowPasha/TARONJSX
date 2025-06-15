@@ -1,11 +1,11 @@
 import styles from './LocationCard.module.css';
-import type { LocationInfo } from './locationInfo.ts';
+import type { Location } from '../../model/Location.ts';
 import { Image } from '../Image/Image.tsx';
 import { LikeCounter } from '../LikeCounter/LikeCounter.tsx';
 import { EditButton } from '../EditButton/EditButton.tsx';
 
 
-export function LocationCard({ location }: { location: LocationInfo }) {
+export function LocationCard({ location }: { location: Location }) {
     return (
         <div className={styles.card}>
             <h2 className={styles.heading}>{location.name}</h2>

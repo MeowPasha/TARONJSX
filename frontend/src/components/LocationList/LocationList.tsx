@@ -1,14 +1,13 @@
 import styles from './LocationList.module.css';
 import { LocationCard } from '../LocationCard/LocationCard.tsx';
 import { useEffect, useState } from 'react';
-import type { LocationInfo } from '../LocationCard/locationInfo.ts';
+import type { Location } from '../../model/Location.ts';
 import fetchLocationInfos from './LocationList.ts';
-
 
 
 export function LocationList() {
 
-    const [locationInfos, setLocations] = useState<LocationInfo[]>([]);
+    const [locationInfos, setLocations] = useState<Location[]>([]);
 
     useEffect(() => {
         fetchLocationInfos().then((infos) => { setLocations(infos) })
