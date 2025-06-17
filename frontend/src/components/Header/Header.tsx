@@ -2,7 +2,6 @@ import { DarkModeSwitch } from '../DarkModeSwitch/DarkModeSwitch';
 import { Logo } from '../Logo/Logo';
 import styles from './Header.module.css';
 import { NavButton } from '../NavButton/NavButton';
-import { useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { LogoutButton } from '../LogoutButton/LogoutButton';
 import { unknownUser } from '../../types/User.interface';
@@ -14,22 +13,11 @@ interface HeaderProps {
 
 export function Header({ title }: HeaderProps) {
   const [user, setUser] = useLocalUser();
-  const location = useLocation();
-  const [showLoginAndRegister, setShowLoginAndRegister] = useState(true);
-  const [showLogout, setShowLogout] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  //const isLoggedIn = user.name !== "" && user.id !== unknownUser.id;
 
   useEffect(() => {
-    const isUnknownUser = user.id == unknownUser.id;
-    console.log("isUnknownUser=" + isUnknownUser);
-
-    setShowLoginAndRegister(isUnknownUser);
-    setShowLogout(!isUnknownUser);
     setIsLoggedIn(user.name !== "" || user.id !== unknownUser.id);
   }, [user, setUser]);
-
-
 
   return (
     <header className={styles.appHeader}>
@@ -39,7 +27,7 @@ export function Header({ title }: HeaderProps) {
       </div>
       <div className={styles.menu}>
         <nav>
-          {isLoggedIn && <NavButton title="Home" route="/" />}
+          <NavButton title="Home" route="/" />
 
           {!isLoggedIn && (
             <>
