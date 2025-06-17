@@ -17,9 +17,9 @@ public record UserDBRecord(
                 String password = "admina";
                 String salt = "somethingsalty";
                 return new UserDBRecord(
-                                "066d3863-aab9-4bc5-9860-6d22e61ceb45",
-                                "Admina",
-                                Role.ADMIN,
+                                User.getExampleAdmina().id(),
+                                User.getExampleAdmina().name(),
+                                User.getExampleAdmina().role(),
                                 UserAuthenticater.calcHash(password, salt),
                                 salt);
         }
@@ -28,9 +28,9 @@ public record UserDBRecord(
                 String password = "normalo";
                 String salt = "somethingsalty";
                 return new UserDBRecord(
-                                "651fe5bb-e2c2-4cfb-8982-f585d1525fb9",
-                                "Normalo",
-                                Role.NORMAL,
+                                User.getExampleNormalo().id(),
+                                User.getExampleNormalo().name(),
+                                User.getExampleNormalo().role(),
                                 UserAuthenticater.calcHash(password, salt),
                                 salt);
         }
