@@ -26,15 +26,13 @@ public class ExampleInserter {
     public void insert() {
         logger.debug("insert Examples into db");
 
-        locationRepository.deleteById(Location.getExampleArene().id());
-        locationRepository.deleteById(Location.getExampleMesse().id());
-        locationRepository.deleteById(Location.getExampleTempelhof().id());
-        locationRepository.deleteById(Location.getExampleWithNoImage().id());
+        locationRepository.deleteAll();
         locationRepository.save(Location.getExampleArene());
         locationRepository.save(Location.getExampleMesse());
         locationRepository.save(Location.getExampleTempelhof());
         locationRepository.save(Location.getExampleWithNoImage());
 
+        authenticationRepository.deleteAll();
         authenticationRepository.save(UserDBRecord.getExampleAdmina());
         authenticationRepository.save(UserDBRecord.getExampleNormalo());
     }
