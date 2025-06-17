@@ -17,7 +17,8 @@ export function Header({ title }: HeaderProps) {
   const [showLoginAndRegister, setShowLoginAndRegister] = useState(true);
   const [showLogout, setShowLogout] = useState(false);
   const [user, setUser] = useLocalStorage("user", unknownUser);
-  const isLoggedIn = user.name !== "" && user.id !== unknownUser.id;
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  //const isLoggedIn = user.name !== "" && user.id !== unknownUser.id;
 
   useEffect(() => {
     const isUnknownUser = user.id == unknownUser.id;
@@ -25,6 +26,7 @@ export function Header({ title }: HeaderProps) {
 
     setShowLoginAndRegister(isUnknownUser);
     setShowLogout(!isUnknownUser);
+    setIsLoggedIn(user.name !== "" || user.id !== unknownUser.id);
   }, [user, setUser]);
 
 
