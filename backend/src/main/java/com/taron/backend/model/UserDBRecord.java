@@ -14,7 +14,7 @@ public record UserDBRecord(
         }
 
         public static UserDBRecord getExampleAdmina() {
-                String password = "admina";
+                String password = "password";
                 String salt = "somethingsalty";
                 return new UserDBRecord(
                                 User.getExampleAdmina().id(),
@@ -25,7 +25,7 @@ public record UserDBRecord(
         }
 
         public static UserDBRecord getExampleNormalo() {
-                String password = "normalo";
+                String password = "password";
                 String salt = "somethingsalty";
                 return new UserDBRecord(
                                 User.getExampleNormalo().id(),
