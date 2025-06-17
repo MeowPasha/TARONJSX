@@ -1,10 +1,10 @@
 import { useNavigate } from "react-router-dom";
-import { useLocalStorage } from "../../hooks/UseLocalStorage";
 import { unknownUser } from "../../types/User.interface";
+import { useLocalUser } from "../../hooks/UseLocalUser";
 
 export function LogoutButton() {
   const navigate = useNavigate();
-  const [_, setUser] = useLocalStorage("user", unknownUser);
+  const [_, setUser] = useLocalUser();
 
   const handleLogout = () => {
     setUser(unknownUser);

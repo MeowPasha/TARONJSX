@@ -5,18 +5,18 @@ import { NavButton } from '../NavButton/NavButton';
 import { useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { LogoutButton } from '../LogoutButton/LogoutButton';
-import { useLocalStorage } from '../../hooks/UseLocalStorage';
 import { unknownUser } from '../../types/User.interface';
+import { useLocalUser } from '../../hooks/UseLocalUser';
 
 interface HeaderProps {
   title: string,
 }
 
 export function Header({ title }: HeaderProps) {
+  const [user, setUser] = useLocalUser();
   const location = useLocation();
   const [showLoginAndRegister, setShowLoginAndRegister] = useState(true);
   const [showLogout, setShowLogout] = useState(false);
-  const [user, setUser] = useLocalStorage("user", unknownUser);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   //const isLoggedIn = user.name !== "" && user.id !== unknownUser.id;
 
