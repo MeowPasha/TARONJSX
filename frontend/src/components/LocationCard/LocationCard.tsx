@@ -14,7 +14,7 @@ export function LocationCard({ location }: { location: Location }) {
     const [showDetailsButton, setShowDetailsButton] = useState(true);
 
     useEffect(() => {
-        setShowDetailsButton(user.id == location.creatorId || user.role == "ADMIN");
+        setShowDetailsButton(user.id != unknownUser.id);
         setShowLike(user.id != unknownUser.id);
     }, [user])
 
