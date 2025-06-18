@@ -3,10 +3,15 @@ import { useLocation } from "../../hooks/UseLocation.ts";
 import type { Location } from "../../model/Location.ts";
 
 
-export type HandelLocationFunction = (location: Location) => void;
 
-export function LocationForm({ handelLocationForm }: { handelLocationForm: HandelLocationFunction }) {
-    const [location, setLocation] = useLocation();
+export interface LocationFormPrams {
+    initLocation: Location,
+    handelLocationForm: (location: Location) => void,
+    submitButtonText: string,
+}
+
+export function LocationForm({ initLocation, handelLocationForm, submitButtonText = "Submit" }: LocationFormPrams) {
+    const [location, setLocation] = useLocation(initLocation);
 
     function submit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -24,14 +29,14 @@ export function LocationForm({ handelLocationForm }: { handelLocationForm: Hande
                 <label>{key}</label>
                 <input type="text" name={key} value={value} onChange={handleChange} />
             </div >
-        ))};
+        ))}
     </>
 
     return (
         <>
             <form onSubmit={submit}>
                 {labelValueList}
-                <button type="submit">Search</button>
+                <button type="submit">{submitButtonText}</button>
             </form>
         </>
     );
