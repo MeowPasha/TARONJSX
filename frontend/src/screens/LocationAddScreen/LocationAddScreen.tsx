@@ -2,6 +2,7 @@ import { useState, type ChangeEvent, type FormEvent } from "react";
 import { postLocation } from "../../api/LocationApi";
 import styles from "./LocationAddScreen.module.css";
 import { useLocation } from "../../hooks/UseLocation";
+import { useLocalUser } from "../../hooks/UseLocalUser";
 
 
 interface Feedback {
@@ -9,13 +10,14 @@ interface Feedback {
 }
 
 export default function LocationAddScreen() {
+    const [user, _] = useLocalUser();
     const [location, setLocation] = useLocation();
     const [feedback, setFeedback] = useState<Feedback>({ show: false, success: false, message: "" });
 
     async function submit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
         const id: string = self.crypto.randomUUID();
-        setLocation({ ...location, id: id })
+        setLocation({ ...location, id: id, creatorId: user.id })
         const response = await postLocation(location);
         if (response.success) {
             setFeedback({ show: true, success: true, message: "change saved!" });
