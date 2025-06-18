@@ -2,6 +2,7 @@ import { useParams } from "react-router";
 import { useLocationFetched } from "../../hooks/useLocationFetched";
 import { EditButton } from "../../components/EditButton/EditButton";
 import { useLocalUser } from "../../hooks/UseLocalUser";
+import styles from "./LocationDetailScreen.module.css";
 
 export default function LocationDetailScreen() {
     const params = useParams<string>();
@@ -15,10 +16,10 @@ export default function LocationDetailScreen() {
     ))
 
     return (
-        <>
+        <div className={styles.details}>
             <h1>Details {location.name}</h1>
-            {details}
-            {user.id === location.creatorId || user.role === "ADMIN" && <EditButton locationId={location.id} />}
-        </>
+            <ul className={styles.detailList}>{details}</ul>
+            {(user.id == location.creatorId || user.role) == "ADMIN" && <EditButton locationId={location.id} />}
+        </div>
     );
 }

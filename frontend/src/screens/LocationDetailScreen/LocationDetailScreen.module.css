@@ -1,0 +1,75 @@
+.details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.detailList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    max-width: 600px;
+    /* Limit width for readability */
+    background-color: var(--primary);
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    /* Ensures rounded corners are respected */
+}
+
+.detailList li {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--discreet);
+    /* Subtle separator */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    /* Space between key and value */
+}
+
+.detailList li:last-child {
+    border-bottom: none;
+    /* No border for the last item */
+}
+
+.detailList li p {
+    margin: 0;
+    /* Remove default paragraph margin */
+    color: var(--text);
+    font-size: 1rem;
+    word-break: break-word;
+    /* Prevents long words from overflowing */
+}
+
+/* Style for the key part of the detail */
+.detailList li p:first-child {
+    font-weight: 600;
+    /* Make the key bold */
+    color: var(--secondary);
+    /* A slightly different color for the key */
+    flex-basis: 30%;
+    /* Give key a fixed width or flex basis */
+    text-transform: capitalize;
+    /* Capitalize the key (e.g., "name" -> "Name") */
+}
+
+/* Style for the value part of the detail */
+.detailList li p:last-child {
+    flex-grow: 1;
+    /* Allow value to take remaining space */
+    text-align: center;
+    /* Align value to the right */
+}
+
+/* Specific styling for image URLs if needed */
+.detailList li p a {
+    color: var(--highlight_1);
+    /* Link color */
+    text-decoration: none;
+}
+
+.detailList li p a:hover {
+    text-decoration: underline;
+}
