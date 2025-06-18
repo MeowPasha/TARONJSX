@@ -40,6 +40,7 @@ public class LocationController {
     @GetMapping("/api/location/{id}")
     public ResponseEntity<?> getLocationById(@PathVariable() String id) {
         var optLocation = this.locationRepository.findById(id);
+        logger.info("GET /api/location/" + id + " " + optLocation);
         return ResponseService.create(optLocation);
     }
 
