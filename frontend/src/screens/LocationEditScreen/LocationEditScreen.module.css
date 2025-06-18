@@ -33,6 +33,10 @@
     color: var(--text);
 }
 
+.form h2 {
+    align-self: center;
+}
+
 .form p {
     padding: 0.75rem;
     border: 1px solid var(--secondary);

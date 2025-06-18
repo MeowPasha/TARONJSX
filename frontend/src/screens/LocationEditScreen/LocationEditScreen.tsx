@@ -1,19 +1,27 @@
 import { useParams } from "react-router-dom";
 import { useLocationFetched } from "../../hooks/useLocationFetched";
-import type { ChangeEvent, FormEvent } from "react";
-import { patchtLocation } from "../../api/LocationApi";
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import { patchLocation } from "../../api/LocationApi";
 import styles from "./LocationEditScreen.module.css";
 
+
+interface Feedback {
+    show: Boolean, success: Boolean, message: String
+}
 
 export default function LocationEditScreen() {
     const params = useParams<string>();
     const [location, setLocation] = useLocationFetched(params.id);
+    const [feedback, setFeedback] = useState<Feedback>({ show: false, success: false, message: "" });
 
-    function submit(e: FormEvent<HTMLFormElement>) {
+    async function submit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
-        console.log("submit");
-        console.log(location);
-        patchtLocation(location);
+        const response = await patchLocation(location);
+        if (response.success) {
+            setFeedback({ show: true, success: true, message: "change saved!" });
+        } else {
+            setFeedback({ show: true, success: false, message: response.error ?? "somthing went wrong" });
+        }
     }
 
     function handleChange(e: ChangeEvent<HTMLInputElement>) {
@@ -44,6 +52,7 @@ export default function LocationEditScreen() {
                 {getLabeltInput("imageUrl", location.imageUrl ?? "")}
                 {getLabeltInput("imageAlt", location.imageAlt ?? "")}
                 <button type="submit">Edit</button>
+                {feedback.show && <h2>{`${feedback.message} ${feedback.success ? "💚" : "🚨"}`}</h2>}
             </form>
         </div>
     );
