@@ -1,26 +1,26 @@
 import type { Location } from "../model/Location";
+import type { ApiResponse, BackendErrorObject as BackendError } from "./ErrorApi";
 
 const host = import.meta.env.VITE_API_URL
-const url = `api/location`
+const url = `api/locationA`
 
 
-export async function patchtLocation(location: Location) {
-
+export async function patchtLocation(location: Location): Promise<ApiResponse<void>> {
     try {
         const response = await fetch(`${host}/${url}`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json", },
             body: JSON.stringify(location),
         });
-        if (!response.ok) {
-            const error = await response.json();
-            console.log(error);
-
-            throw new Error(`${error.message}`);
+        if (response.ok) {
+            return { success: true };
+        } else {
+            let errorData = `HTTP Error: ${response.status} ${response.statusText}`;
+            const backendError = await response.json() as BackendError
+            return { success: false, error: backendError.message ?? errorData };
         }
-        const json = await response.json();
-        console.log(json);
-    } catch (error) {
-        console.error(error);
+    } catch (networkError: any) {
+        console.error("Network or Fetch Error:", networkError);
+        return { success: false, error: `Network error: ${networkError.message || "Could not connect to server."}` };
     }
 }
