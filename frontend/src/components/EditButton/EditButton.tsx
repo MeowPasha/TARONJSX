@@ -9,7 +9,7 @@ export function EditButton({ locationId }: EditButtonProps) {
   const navigate = useNavigate();
 
   const handleEditClick = () => {
-    navigate(`locations/edit/${locationId}`);
+    navigate(`/locations/edit/${locationId}`);
   };
 
   return (
