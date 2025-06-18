@@ -2,7 +2,7 @@ import type { Location } from "../model/Location";
 import type { ApiResponse, BackendErrorObject as BackendError } from "./ErrorApi";
 
 const host = import.meta.env.VITE_API_URL
-const url = `api/locationA`
+const url = `api/location`
 
 
 export async function patchtLocation(location: Location): Promise<ApiResponse<void>> {
