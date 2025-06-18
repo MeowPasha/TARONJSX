@@ -60,6 +60,7 @@ public class LocationController {
     @DeleteMapping("/api/location/{id}")
     public ResponseEntity<?> deleteLocationById(@PathVariable() String id) {
         var result = this.locationService.deleteById(id);
+        logger.info("DELETE /api/location/" + id + " " + result);
         return ResponseService.create(result);
     }
 }
