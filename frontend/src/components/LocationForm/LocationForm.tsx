@@ -28,6 +28,7 @@ export function LocationForm({ initLocation, handelLocationForm, submitButtonTex
             <div key={key}>
                 <label>{key}</label>
                 <input type="text" name={key} value={value} onChange={handleChange} />
+                <p>!{value}!</p>
             </div >
         ))}
     </>

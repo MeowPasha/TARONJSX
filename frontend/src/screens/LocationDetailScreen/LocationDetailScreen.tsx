@@ -14,7 +14,7 @@ export default function LocationDetailScreen() {
 
     return (
         <>
-            <h1>Details</h1>
+            <h1>Details {location.name}</h1>
             {details}
             <EditButton locationId={location.id} />
         </>
