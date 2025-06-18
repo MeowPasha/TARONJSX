@@ -30,7 +30,7 @@ export function LocationCard({ location }: { location: Location }) {
 
             <div className={styles.likeArea}>
                 {showLike && <LikeCounter />}
-                {showDetailsButton && <NavButton title='🔎' route='/locations/:id' />}
+                {showDetailsButton && <NavButton title='🔎' route={`/locations/${location.id}`} />}
             </div>
         </div>
     );
