@@ -14,12 +14,9 @@ export function LocationCard({ location }: { location: Location }) {
     const [showDetailsButton, setShowDetailsButton] = useState(true);
 
     useEffect(() => {
-        console.log(`LocationCard useEffect User:${user.id} ${location.creatorId}`);
-
         setShowDetailsButton(user.id == location.creatorId || user.role == "ADMIN");
         setShowLike(user.id != unknownUser.id);
-        console.log(`LocationCard useEffect edit:${showDetailsButton} like:${showLike}`);
-    },)
+    }, [user])
 
     return (
         <div className={styles.card}>
