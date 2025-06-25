@@ -36,7 +36,12 @@ export function Header({ title }: HeaderProps) {
             </>
           )}
 
-          {isLoggedIn && <LogoutButton />}
+          {isLoggedIn && (
+            <>
+              <NavButton title="New Location" route="/locations/add" />
+              <LogoutButton />
+            </>
+          )}
         </nav>
         <DarkModeSwitch />
       </div>
