@@ -19,7 +19,7 @@ export default function LocationDetailScreen() {
         <div className={styles.details}>
             <h1>Details {location.name}</h1>
             <ul className={styles.detailList}>{details}</ul>
-            {(user.id == location.creatorId || user.role) == "ADMIN" && <EditButton locationId={location.id} />}
+            {(user.id == location.creatorId || user.role == "ADMIN") && <EditButton locationId={location.id} />}
         </div>
     );
 }
