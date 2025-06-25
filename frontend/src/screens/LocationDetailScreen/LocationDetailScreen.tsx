@@ -3,6 +3,7 @@ import { useLocationFetched } from "../../hooks/useLocationFetched";
 import { EditButton } from "../../components/EditButton/EditButton";
 import { useLocalUser } from "../../hooks/UseLocalUser";
 import styles from "./LocationDetailScreen.module.css";
+import { LocationDeleteButton } from "../../components/LocationDeleteButton/LocationDeleteButton";
 
 export default function LocationDetailScreen() {
     const params = useParams<string>();
@@ -19,7 +20,10 @@ export default function LocationDetailScreen() {
         <div className={styles.details}>
             <h1>Details {location.name}</h1>
             <ul className={styles.detailList}>{details}</ul>
-            {(user.id == location.creatorId || user.role == "ADMIN") && <EditButton locationId={location.id} />}
+            {(user.id == location.creatorId || user.role == "ADMIN") && <>
+                <EditButton locationId={location.id} />
+                <LocationDeleteButton locationId={location.id} />
+            </>}
         </div>
     );
 }
