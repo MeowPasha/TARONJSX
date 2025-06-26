@@ -11,6 +11,9 @@ export function LocationDeleteButton({ locationId }: LocationDeleteButtonProps) 
     const URL_DELETE_LOCATION = `${HOST}/api/location/${locationId}`;
 
     async function deleteLocation() {
+        const confirmed = window.confirm("Are you sure you want to delete this location?");
+        if (!confirmed) return;
+        
         try {
             console.log(`URL_DELETE_LOCATION: ${URL_DELETE_LOCATION}`);
             const response = await fetch(`${URL_DELETE_LOCATION}`, {

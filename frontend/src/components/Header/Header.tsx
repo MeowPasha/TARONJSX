@@ -6,6 +6,8 @@ import { useEffect, useState } from 'react';
 import { LogoutButton } from '../LogoutButton/LogoutButton';
 import { unknownUser } from '../../types/User.interface';
 import { useLocalUser } from '../../hooks/UseLocalUser';
+import { Link } from "react-router-dom";
+
 
 interface HeaderProps {
   title: string,
@@ -23,7 +25,10 @@ export function Header({ title }: HeaderProps) {
     <header className={styles.appHeader}>
       <div className={styles.logoTitle}>
         <Logo />
-        <h1 className={styles.appTitle}>{title}</h1>
+        <h1 className={styles.appTitle}>
+          <Link to="/" className={styles.titleLink}>{title}</Link>
+        </h1>
+
       </div>
       <div className={styles.menu}>
         <nav>

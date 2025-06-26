@@ -34,6 +34,7 @@ export default function LoginForm() {
                 const data: User = await response.json();
                 setUser(data);
                 navigate("/");
+                window.location.reload(); 
             } else {
                 const ErrorDetails: ErrorDetails = await response.json();
                 setErrorMessage(ErrorDetails.message);
